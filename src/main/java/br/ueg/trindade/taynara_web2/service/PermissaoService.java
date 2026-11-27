@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import br.ueg.trindade.taynara_web2.model.Permissao;
@@ -39,8 +40,11 @@ public class PermissaoService {
         return permissaoRepository.save(permissao);
     }
 
+    @Transactional
     public void excluir(Long id) {
-        permissaoRepository.delete(buscarPorId(id));
+        Permissao permissao = buscarPorId(id);
+        permissao.getUsuarios().forEach(u -> u.getPermissoes().remove(permissao));
+        permissaoRepository.delete(permissao);
     }
 
     private void copiar(Permissao destino, Permissao origem) {
@@ -49,7 +53,6 @@ public class PermissaoService {
                 ? null : origem.getDescricao().trim());
     }
 
-    // Regras de negócio: nome obrigatório e sem duplicidade
     private void validar(Permissao dados, Long idAtual) {
         if (dados.getNome() == null || dados.getNome().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O nome da permissão é obrigatório");

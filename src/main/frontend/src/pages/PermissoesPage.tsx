@@ -4,6 +4,7 @@ import { mensagemErro } from "../services/erro";
 import type { Permissao, PermissaoDados } from "../types/Permissao";
 import PermissaoList from "../components/PermissaoList";
 import PermissaoForm from "../components/PermissaoForm";
+import Aviso from "../components/Aviso";
 
 function PermissoesPage() {
   const [permissoes, setPermissoes] = useState<Permissao[]>([]);
@@ -54,15 +55,19 @@ function PermissoesPage() {
 
   return (
     <section>
-      <h2>Permissões</h2>
-      {erro && <p className="erro">{erro}</p>}
+      <h1 className="mb-4 text-2xl font-bold text-lavanda">Permissões</h1>
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
       <PermissaoForm
         key={editando?.id ?? `novo-${versaoForm}`}
         permissaoEditando={editando}
         onSalvar={salvar}
         onCancelar={() => setEditando(null)}
       />
-      <PermissaoList permissoes={permissoes} onEditar={setEditando} onExcluir={excluir} />
+      <PermissaoList
+        permissoes={permissoes}
+        onEditar={setEditando}
+        onExcluir={excluir}
+      />
     </section>
   );
 }

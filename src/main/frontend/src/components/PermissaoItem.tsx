@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import type { Permissao } from "../types/Permissao";
+import Botao from "./Botao";
 
 interface PermissaoItemProps {
   permissao: Permissao;
@@ -8,16 +10,25 @@ interface PermissaoItemProps {
 
 function PermissaoItem({ permissao, onEditar, onExcluir }: PermissaoItemProps) {
   return (
-    <li className="item">
-      <div className="item-texto">
-        <strong>{permissao.nome}</strong>
-        {permissao.descricao && <> — {permissao.descricao}</>}
+    <li className="flex items-center justify-between gap-3 p-4">
+      <div>
+        <Link
+          to={`/permissoes/${permissao.id}`}
+          className="font-medium text-menta hover:underline"
+        >
+          {permissao.nome}
+        </Link>
+        {permissao.descricao && (
+          <p className="text-sm text-lilas/70">{permissao.descricao}</p>
+        )}
       </div>
-      <div className="item-acoes">
-        <button onClick={() => onEditar(permissao)}>Editar</button>
-        <button onClick={() => onExcluir(permissao.id)}>
+      <div className="flex gap-2">
+        <Botao variante="neutro" onClick={() => onEditar(permissao)}>
+          Editar
+        </Botao>
+        <Botao variante="perigo" onClick={() => onExcluir(permissao.id)}>
           Excluir
-        </button>
+        </Botao>
       </div>
     </li>
   );

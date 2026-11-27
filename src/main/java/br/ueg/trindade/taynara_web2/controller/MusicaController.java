@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,41 +16,44 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.ueg.trindade.taynara_web2.model.Produto;
-import br.ueg.trindade.taynara_web2.service.ProdutoService;
+import br.ueg.trindade.taynara_web2.model.Musica;
+import br.ueg.trindade.taynara_web2.service.MusicaService;
 
 @RestController
-@RequestMapping("/api/produtos")
+@RequestMapping("/api/musicas")
 @CrossOrigin(origins = "http://localhost:5173")
-public class ProdutoController {
+public class MusicaController {
 
     @Autowired
-    private ProdutoService produtoService;
+    private MusicaService musicaService;
 
     @GetMapping
-    public List<Produto> listar() {
-        return produtoService.listarTodos();
+    public List<Musica> listar() {
+        return musicaService.listarTodas();
     }
 
     @GetMapping("/{id}")
-    public Produto buscarPorId(@PathVariable Long id) {
-        return produtoService.buscarPorId(id);
+    public Musica buscarPorId(@PathVariable Long id) {
+        return musicaService.buscarPorId(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'CRIADOR')")
     @ResponseStatus(HttpStatus.CREATED)
-    public Produto criar(@RequestBody Produto produto) {
-        return produtoService.criar(produto);
+    public Musica criar(@RequestBody Musica musica) {
+        return musicaService.criar(musica);
     }
 
     @PutMapping("/{id}")
-    public Produto atualizar(@PathVariable Long id, @RequestBody Produto produto) {
-        return produtoService.atualizar(id, produto);
+    @PreAuthorize("hasAnyRole('ADMIN', 'CRIADOR')")
+    public Musica atualizar(@PathVariable Long id, @RequestBody Musica musica) {
+        return musicaService.atualizar(id, musica);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'CRIADOR')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void excluir(@PathVariable Long id) {
-        produtoService.excluir(id);
+        musicaService.excluir(id);
     }
 }

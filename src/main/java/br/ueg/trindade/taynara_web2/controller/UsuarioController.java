@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +22,7 @@ import br.ueg.trindade.taynara_web2.service.UsuarioService;
 @RestController
 @RequestMapping("/api/usuarios")
 @CrossOrigin(origins = "http://localhost:5173")
+@PreAuthorize("hasRole('ADMIN')")
 public class UsuarioController {
 
     @Autowired
@@ -45,6 +47,16 @@ public class UsuarioController {
     @PutMapping("/{id}")
     public Usuario atualizar(@PathVariable Long id, @RequestBody Usuario usuario) {
         return usuarioService.atualizar(id, usuario);
+    }
+
+    @GetMapping("/{id}/permissoes")
+    public Usuario getPermissoes(@PathVariable Long id) {
+        return usuarioService.buscarPorId(id);
+    }
+
+    @PutMapping("/{id}/permissoes")
+    public Usuario atualizarPermissoes(@PathVariable Long id, @RequestBody List<Long> idsPermissoes) {
+        return usuarioService.atribuirPermissoes(id, idsPermissoes);
     }
 
     @DeleteMapping("/{id}")

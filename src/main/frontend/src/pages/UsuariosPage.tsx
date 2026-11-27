@@ -4,6 +4,7 @@ import { mensagemErro } from "../services/erro";
 import type { Usuario, UsuarioDados } from "../types/Usuario";
 import UsuarioList from "../components/UsuarioList";
 import UsuarioForm from "../components/UsuarioForm";
+import Aviso from "../components/Aviso";
 
 function UsuariosPage() {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
@@ -54,15 +55,21 @@ function UsuariosPage() {
 
   return (
     <section>
-      <h2>Usuários cadastrados</h2>
-      {erro && <p className="erro">{erro}</p>}
+      <h1 className="mb-4 text-2xl font-bold text-lavanda">
+        Usuários cadastrados
+      </h1>
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
       <UsuarioForm
         key={editando?.id ?? `novo-${versaoForm}`}
         usuarioEditando={editando}
         onSalvar={salvar}
         onCancelar={() => setEditando(null)}
       />
-      <UsuarioList usuarios={usuarios} onEditar={setEditando} onExcluir={excluir} />
+      <UsuarioList
+        usuarios={usuarios}
+        onEditar={setEditando}
+        onExcluir={excluir}
+      />
     </section>
   );
 }

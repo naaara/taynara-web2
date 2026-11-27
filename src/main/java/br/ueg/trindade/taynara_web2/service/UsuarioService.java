@@ -1,14 +1,20 @@
 package br.ueg.trindade.taynara_web2.service;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import br.ueg.trindade.taynara_web2.model.Permissao;
 import br.ueg.trindade.taynara_web2.model.Usuario;
+import br.ueg.trindade.taynara_web2.repository.PermissaoRepository;
 import br.ueg.trindade.taynara_web2.repository.UsuarioRepository;
 
 @Service
@@ -16,6 +22,9 @@ public class UsuarioService {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private PermissaoRepository permissaoRepository;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -44,7 +53,6 @@ public class UsuarioService {
         Usuario usuario = buscarPorId(id);
         validar(dados, id);
         copiar(usuario, dados);
-        // a senha só muda se uma nova for informada
         if (dados.getSenha() != null && !dados.getSenha().isBlank()) {
             usuario.setSenha(passwordEncoder.encode(dados.getSenha()));
         }
@@ -55,13 +63,29 @@ public class UsuarioService {
         usuarioRepository.delete(buscarPorId(id));
     }
 
+    @Transactional
+    public Usuario atribuirPermissoes(Long usuarioId, List<Long> idsPermissoes) {
+        if (idsPermissoes == null || idsPermissoes.stream().anyMatch(Objects::isNull)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe a lista de ids das permissões");
+        }
+        Usuario usuario = buscarPorId(usuarioId);
+
+        Set<Long> idsUnicos = new HashSet<>(idsPermissoes);
+        Set<Permissao> permissoes = new HashSet<>(permissaoRepository.findAllById(idsUnicos));
+        if (permissoes.size() != idsUnicos.size()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Alguma das permissões informadas não existe");
+        }
+
+        usuario.setPermissoes(permissoes);
+        return usuarioRepository.save(usuario);
+    }
+
     private void copiar(Usuario destino, Usuario origem) {
         destino.setNome(origem.getNome().trim());
         destino.setUsername(origem.getUsername().trim());
         destino.setEmail(origem.getEmail().trim().toLowerCase());
     }
 
-    // Regras de negócio: campos obrigatórios, e-mail válido e username/e-mail sem duplicidade
     private void validar(Usuario dados, Long idAtual) {
         if (vazio(dados.getNome()) || vazio(dados.getUsername()) || vazio(dados.getEmail())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nome, username e e-mail são obrigatórios");

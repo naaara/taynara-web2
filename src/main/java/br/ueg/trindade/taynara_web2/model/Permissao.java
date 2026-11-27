@@ -1,10 +1,16 @@
 package br.ueg.trindade.taynara_web2.model;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 
 @Entity
 public class Permissao {
@@ -18,6 +24,10 @@ public class Permissao {
 
     private String descricao;
 
+    @ManyToMany(mappedBy = "permissoes")
+    @JsonBackReference
+    private Set<Usuario> usuarios = new HashSet<>();
+
     public Permissao() {
     }
 
@@ -29,4 +39,7 @@ public class Permissao {
 
     public String getDescricao() { return descricao; }
     public void setDescricao(String descricao) { this.descricao = descricao; }
+
+    public Set<Usuario> getUsuarios() { return usuarios; }
+    public void setUsuarios(Set<Usuario> usuarios) { this.usuarios = usuarios; }
 }

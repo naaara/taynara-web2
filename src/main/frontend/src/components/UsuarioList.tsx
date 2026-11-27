@@ -9,10 +9,10 @@ interface UsuarioListProps {
 
 function UsuarioList({ usuarios, onEditar, onExcluir }: UsuarioListProps) {
   if (usuarios.length === 0)
-    return <p className="vazio">Nenhum usuário cadastrado.</p>;
+    return <p className="text-lilas/70">Nenhum usuário cadastrado.</p>;
 
   return (
-    <ul className="lista">
+    <ul className="divide-y divide-lilas/15 rounded-lg border border-lilas/15 bg-indigo-fundo shadow">
       {usuarios.map((usuario) => (
         <UsuarioItem
           key={usuario.id}
