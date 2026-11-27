@@ -8,6 +8,11 @@
   --color-menta: #2dd4bf;
   --color-lilas: #d8b4fe;
   --color-lavanda: #f3e8ff;
+
+  --color-creme: #f4ecdf;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -15,11 +20,51 @@ html {
 }
 
 body {
-  background-color: var(--color-noite);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
   color: var(--color-lavanda);
+  background-color: var(--color-noite);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.91 0 0 0 0 1 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 select option {
   background-color: var(--color-indigo-fundo);
   color: var(--color-lavanda);
+}
+
+::selection {
+  background-color: var(--color-menta);
+  color: var(--color-noite);
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .rotulo {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fio {
+    height: 1px;
+    border: 0;
+    background-color: rgb(216 180 254 / 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

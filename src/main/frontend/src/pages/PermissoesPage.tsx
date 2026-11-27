@@ -5,6 +5,7 @@ import type { Permissao, PermissaoDados } from "../types/Permissao";
 import PermissaoList from "../components/PermissaoList";
 import PermissaoForm from "../components/PermissaoForm";
 import Aviso from "../components/Aviso";
+import { tituloAdmin } from "../components/estilos";
 
 function PermissoesPage() {
   const [permissoes, setPermissoes] = useState<Permissao[]>([]);
@@ -55,7 +56,7 @@ function PermissoesPage() {
 
   return (
     <section>
-      <h1 className="mb-4 text-2xl font-bold text-lavanda">Permissões</h1>
+      <h1 className={tituloAdmin}>Permissões</h1>
       {erro && <Aviso tipo="erro">{erro}</Aviso>}
       <PermissaoForm
         key={editando?.id ?? `novo-${versaoForm}`}

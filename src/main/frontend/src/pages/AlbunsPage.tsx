@@ -6,6 +6,7 @@ import AlbumList from "../components/AlbumList";
 import AlbumForm from "../components/AlbumForm";
 import Aviso from "../components/Aviso";
 import { temPapel } from "../services/auth";
+import Manchete from "../components/Manchete";
 
 function AlbunsPage() {
   const podeEditar = temPapel("ADMIN") || temPapel("CRIADOR");
@@ -62,7 +63,7 @@ function AlbunsPage() {
 
   return (
     <section>
-      <h1 className="mb-4 text-2xl font-bold text-lavanda">Álbuns</h1>
+      <Manchete numero="02" secao="Biblioteca · Discografia" titulo="Álbuns" />
       {erro && <Aviso tipo="erro">{erro}</Aviso>}
       {podeEditar && (
         <AlbumForm

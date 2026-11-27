@@ -7,6 +7,7 @@ import PlaylistList from "../components/PlaylistList";
 import PlaylistForm from "../components/PlaylistForm";
 import Aviso from "../components/Aviso";
 import { temPapel } from "../services/auth";
+import Manchete from "../components/Manchete";
 
 function PlaylistsPage() {
   const podeEditar = temPapel("ADMIN") || temPapel("CRIADOR");
@@ -63,7 +64,7 @@ function PlaylistsPage() {
 
   return (
     <section>
-      <h1 className="mb-4 text-2xl font-bold text-lavanda">Playlists</h1>
+      <Manchete numero="03" secao="Biblioteca · Seleções" titulo="Playlists" />
       {erro && <Aviso tipo="erro">{erro}</Aviso>}
       {podeEditar && (
         <PlaylistForm

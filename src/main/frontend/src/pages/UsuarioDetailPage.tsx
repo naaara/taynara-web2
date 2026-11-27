@@ -5,6 +5,7 @@ import { mensagemErro } from "../services/erro";
 import type { Usuario } from "../types/Usuario";
 import Botao from "../components/Botao";
 import Aviso from "../components/Aviso";
+import { painel, seloDiscreto, tituloAdmin } from "../components/estilos";
 
 function UsuarioDetailPage() {
   const { id } = useParams();
@@ -35,8 +36,8 @@ function UsuarioDetailPage() {
   }
 
   return (
-    <div className="max-w-md rounded-lg border border-lilas/15 bg-indigo-fundo p-6 shadow">
-      <h1 className="mb-4 text-2xl font-bold text-lavanda">{usuario.nome}</h1>
+    <div className={`${painel} max-w-md p-6 sm:p-8`}>
+      <h1 className={tituloAdmin}>{usuario.nome}</h1>
       <p className="text-lavanda">
         <strong>Username:</strong> {usuario.username}
       </p>
@@ -50,7 +51,7 @@ function UsuarioDetailPage() {
           usuario.permissoes.map((p) => (
             <span
               key={p.id}
-              className="rounded-full bg-menta/15 px-2 py-0.5 text-xs font-medium text-menta"
+              className={seloDiscreto}
             >
               {p.nome}
             </span>

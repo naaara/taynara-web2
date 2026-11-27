@@ -1,5 +1,6 @@
 import type { Usuario } from "../types/Usuario";
 import UsuarioItem from "./UsuarioItem";
+import { painel, divisorLista } from "./estilos";
 
 interface UsuarioListProps {
   usuarios: Usuario[];
@@ -12,7 +13,7 @@ function UsuarioList({ usuarios, onEditar, onExcluir }: UsuarioListProps) {
     return <p className="text-lilas/70">Nenhum usuário cadastrado.</p>;
 
   return (
-    <ul className="divide-y divide-lilas/15 rounded-lg border border-lilas/15 bg-indigo-fundo shadow">
+    <ul className={`${painel} ${divisorLista} overflow-hidden`}>
       {usuarios.map((usuario) => (
         <UsuarioItem
           key={usuario.id}

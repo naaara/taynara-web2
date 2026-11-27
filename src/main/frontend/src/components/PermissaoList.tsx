@@ -1,5 +1,6 @@
 import type { Permissao } from "../types/Permissao";
 import PermissaoItem from "./PermissaoItem";
+import { painel, divisorLista } from "./estilos";
 
 interface PermissaoListProps {
   permissoes: Permissao[];
@@ -16,7 +17,7 @@ function PermissaoList({
     return <p className="text-lilas/70">Nenhuma permissão cadastrada.</p>;
 
   return (
-    <ul className="divide-y divide-lilas/15 rounded-lg border border-lilas/15 bg-indigo-fundo shadow">
+    <ul className={`${painel} ${divisorLista} overflow-hidden`}>
       {permissoes.map((permissao) => (
         <PermissaoItem
           key={permissao.id}

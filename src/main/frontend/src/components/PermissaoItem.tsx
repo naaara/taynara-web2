@@ -10,11 +10,11 @@ interface PermissaoItemProps {
 
 function PermissaoItem({ permissao, onEditar, onExcluir }: PermissaoItemProps) {
   return (
-    <li className="flex items-center justify-between gap-3 p-4">
+    <li className="flex items-center justify-between gap-3 px-5 py-4">
       <div>
         <Link
           to={`/permissoes/${permissao.id}`}
-          className="font-medium text-menta hover:underline"
+          className="font-medium text-menta transition-colors hover:text-teal-200"
         >
           {permissao.nome}
         </Link>

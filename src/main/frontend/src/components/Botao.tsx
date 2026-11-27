@@ -4,8 +4,9 @@ type Variante = "primario" | "perigo" | "neutro" | "sucesso";
 
 const estilos: Record<Variante, string> = {
   primario: "bg-violeta text-white hover:bg-violeta-escuro",
-  perigo: "bg-red-500 text-white hover:bg-red-600",
-  neutro: "bg-lilas/20 text-lavanda hover:bg-lilas/30",
+  perigo: "border border-red-400/50 text-red-200 hover:bg-red-500/15",
+  neutro:
+    "border border-lilas/30 text-lavanda hover:border-lilas/60 hover:bg-lavanda/5",
   sucesso: "bg-menta text-noite hover:bg-teal-300",
 };
 
@@ -20,7 +21,7 @@ function Botao({
 }: BotaoProps) {
   return (
     <button
-      className={`rounded-md px-3 py-1.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-menta disabled:cursor-not-allowed disabled:opacity-50 ${estilos[variante]} ${className}`}
+      className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-menta disabled:cursor-not-allowed disabled:opacity-50 ${estilos[variante]} ${className}`}
       {...props}
     />
   );

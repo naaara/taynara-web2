@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { Musica } from "../types/Musica";
 import type { Playlist, PlaylistDados } from "../types/Playlist";
 import Botao from "./Botao";
-import { campo } from "./estilos";
+import { painel, campo } from "./estilos";
 
 interface PlaylistFormProps {
   playlistEditando: Playlist | null;
@@ -36,10 +36,10 @@ function PlaylistForm({
 
   return (
     <form
-      className="mb-6 grid gap-3 rounded-lg border border-lilas/15 bg-indigo-fundo p-4 shadow md:grid-cols-2"
+      className={`${painel} mb-8 grid gap-3 p-5 sm:p-6 md:grid-cols-2`}
       onSubmit={handleSubmit}
     >
-      <h3 className="text-lg font-semibold text-lavanda md:col-span-2">
+      <h3 className="rotulo mb-1 text-menta md:col-span-2">
         {playlistEditando ? "Editar playlist" : "Nova playlist"}
       </h3>
       <input
@@ -62,7 +62,7 @@ function PlaylistForm({
             Cadastre músicas primeiro para adicioná-las a uma playlist.
           </p>
         ) : (
-          <div className="grid max-h-48 gap-1 overflow-y-auto rounded-md border border-lilas/15 p-2 md:grid-cols-2">
+          <div className="grid max-h-48 gap-1 overflow-y-auto rounded-md border border-lilas/20 p-2 md:grid-cols-2">
             {musicasDisponiveis.map((m) => (
               <label key={m.id} className="flex items-center gap-2 text-sm text-lavanda">
                 <input
@@ -70,7 +70,7 @@ function PlaylistForm({
                   checked={musicaIds.includes(m.id)}
                   onChange={() => alternar(m.id)}
                 />
-                {m.titulo} <span className="text-lilas/60">— {m.artista}</span>
+                {m.titulo} <span className="text-lilas/70">— {m.artista}</span>
               </label>
             ))}
           </div>

@@ -10,10 +10,10 @@ interface AlbumListProps {
 
 function AlbumList({ albuns, onEditar, onExcluir, podeEditar }: AlbumListProps) {
   if (albuns.length === 0)
-    return <p className="text-lilas/70">Nenhum álbum cadastrado.</p>;
+    return <p className="text-lilas/80">Nenhum álbum cadastrado.</p>;
 
   return (
-    <ul className="divide-y divide-lilas/15 rounded-lg border border-lilas/15 bg-indigo-fundo shadow">
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {albuns.map((album) => (
         <AlbumItem
           key={album.id}

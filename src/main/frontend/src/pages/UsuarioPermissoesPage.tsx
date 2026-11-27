@@ -5,7 +5,7 @@ import type { Usuario } from "../types/Usuario";
 import type { Permissao } from "../types/Permissao";
 import Botao from "../components/Botao";
 import Aviso from "../components/Aviso";
-import { campo } from "../components/estilos";
+import { painel, tituloAdmin, campo } from "../components/estilos";
 
 function UsuarioPermissoesPage() {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
@@ -66,8 +66,8 @@ function UsuarioPermissoesPage() {
   }
 
   return (
-    <div className="rounded-lg border border-lilas/15 bg-indigo-fundo p-6 shadow">
-      <h1 className="mb-4 text-2xl font-bold text-lavanda">
+    <div className={`${painel} p-6 sm:p-8`}>
+      <h1 className={tituloAdmin}>
         Atribuir permissões
       </h1>
       {erro && <Aviso tipo="erro">{erro}</Aviso>}
@@ -97,7 +97,7 @@ function UsuarioPermissoesPage() {
         ))}
       </select>
 
-      <fieldset className="mb-4 rounded-md border border-lilas/30 p-4">
+      <fieldset className="mb-4 rounded-md border border-lilas/20 p-4">
         <legend className="px-2 text-sm font-medium text-lavanda">
           Permissões
         </legend>

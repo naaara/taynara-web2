@@ -5,6 +5,7 @@ import type { Usuario, UsuarioDados } from "../types/Usuario";
 import UsuarioList from "../components/UsuarioList";
 import UsuarioForm from "../components/UsuarioForm";
 import Aviso from "../components/Aviso";
+import { tituloAdmin } from "../components/estilos";
 
 function UsuariosPage() {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
@@ -55,7 +56,7 @@ function UsuariosPage() {
 
   return (
     <section>
-      <h1 className="mb-4 text-2xl font-bold text-lavanda">
+      <h1 className={tituloAdmin}>
         Usuários cadastrados
       </h1>
       {erro && <Aviso tipo="erro">{erro}</Aviso>}

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { Album, AlbumDados } from "../types/Album";
 import Botao from "./Botao";
-import { campo } from "./estilos";
+import { painel, campo } from "./estilos";
 
 interface AlbumFormProps {
   albumEditando: Album | null;
@@ -23,10 +23,10 @@ function AlbumForm({ albumEditando, onSalvar, onCancelar }: AlbumFormProps) {
 
   return (
     <form
-      className="mb-6 grid gap-3 rounded-lg border border-lilas/15 bg-indigo-fundo p-4 shadow md:grid-cols-3"
+      className={`${painel} mb-8 grid gap-3 p-5 sm:p-6 md:grid-cols-3`}
       onSubmit={handleSubmit}
     >
-      <h3 className="text-lg font-semibold text-lavanda md:col-span-3">
+      <h3 className="rotulo mb-1 text-menta md:col-span-3">
         {albumEditando ? "Editar álbum" : "Novo álbum"}
       </h3>
       <input

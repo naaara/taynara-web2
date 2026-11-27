@@ -15,10 +15,10 @@ function PlaylistList({
   podeEditar,
 }: PlaylistListProps) {
   if (playlists.length === 0)
-    return <p className="text-lilas/70">Nenhuma playlist cadastrada.</p>;
+    return <p className="text-lilas/80">Nenhuma playlist cadastrada.</p>;
 
   return (
-    <ul className="divide-y divide-lilas/15 rounded-lg border border-lilas/15 bg-indigo-fundo shadow">
+    <ul className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {playlists.map((playlist) => (
         <PlaylistItem
           key={playlist.id}

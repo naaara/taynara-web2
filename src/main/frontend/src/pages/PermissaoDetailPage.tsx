@@ -5,6 +5,7 @@ import { mensagemErro } from "../services/erro";
 import type { Permissao } from "../types/Permissao";
 import Botao from "../components/Botao";
 import Aviso from "../components/Aviso";
+import { painel, tituloAdmin } from "../components/estilos";
 
 function PermissaoDetailPage() {
   const { id } = useParams();
@@ -35,8 +36,8 @@ function PermissaoDetailPage() {
   }
 
   return (
-    <div className="max-w-md rounded-lg border border-lilas/15 bg-indigo-fundo p-6 shadow">
-      <h1 className="mb-4 text-2xl font-bold text-lavanda">{permissao.nome}</h1>
+    <div className={`${painel} max-w-md p-6 sm:p-8`}>
+      <h1 className={tituloAdmin}>{permissao.nome}</h1>
       <p className="mb-4 text-lavanda">
         <strong>Descrição:</strong> {permissao.descricao ?? "Sem descrição."}
       </p>

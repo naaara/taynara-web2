@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Usuario } from "../types/Usuario";
 import Botao from "./Botao";
+import { seloDiscreto } from "./estilos";
 
 interface UsuarioItemProps {
   usuario: Usuario;
@@ -10,12 +11,12 @@ interface UsuarioItemProps {
 
 function UsuarioItem({ usuario, onEditar, onExcluir }: UsuarioItemProps) {
   return (
-    <li className="flex items-center justify-between gap-3 p-4">
+    <li className="flex items-center justify-between gap-3 px-5 py-4">
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to={`/usuarios/${usuario.id}`}
-            className="font-medium text-menta hover:underline"
+            className="font-medium text-menta transition-colors hover:text-teal-200"
           >
             {usuario.nome}{" "}
             <span className="text-lilas/70">({usuario.username})</span>
@@ -23,7 +24,7 @@ function UsuarioItem({ usuario, onEditar, onExcluir }: UsuarioItemProps) {
           {usuario.permissoes?.map((p) => (
             <span
               key={p.id}
-              className="rounded-full bg-menta/15 px-2 py-0.5 text-xs font-medium text-menta"
+              className={seloDiscreto}
             >
               {p.nome}
             </span>
