@@ -7,6 +7,7 @@ import MusicaList from "../components/MusicaList";
 import MusicaForm from "../components/MusicaForm";
 import Aviso from "../components/Aviso";
 import { temPapel } from "../services/auth";
+import Manchete from "../components/Manchete";
 
 function MusicasPage() {
   const podeEditar = temPapel("ADMIN") || temPapel("CRIADOR");
@@ -41,18 +42,34 @@ function MusicasPage() {
       genero: dados.genero,
       album: dados.albumId ? { id: dados.albumId } : null,
     };
+    let salva: Musica;
     try {
-      if (editando) {
-        await api.put(`/musicas/${editando.id}`, corpo);
-      } else {
-        await api.post("/musicas", corpo);
-      }
-      setEditando(null);
-      setVersaoForm((v) => v + 1);
-      await carregarMusicas();
+      const resposta = editando
+        ? await api.put<Musica>(`/musicas/${editando.id}`, corpo)
+        : await api.post<Musica>("/musicas", corpo);
+      salva = resposta.data;
     } catch (e) {
       setErro(mensagemErro(e));
+      return;
     }
+
+    try {
+      await enviarArquivo(salva.id, "audio", dados.audio);
+      await enviarArquivo(salva.id, "partitura", dados.partitura);
+      setEditando(null);
+      setVersaoForm((v) => v + 1);
+    } catch (e) {
+      setErro(`Música salva, mas o envio do arquivo falhou: ${mensagemErro(e)}`);
+      setEditando(salva);
+    }
+    await carregarMusicas();
+  }
+
+  async function enviarArquivo(id: number, tipo: "audio" | "partitura", arquivo: File | null) {
+    if (!arquivo) return;
+    const formulario = new FormData();
+    formulario.append("arquivo", arquivo);
+    await api.post(`/musicas/${id}/${tipo}`, formulario);
   }
 
   async function excluir(id: number) {
@@ -69,9 +86,7 @@ function MusicasPage() {
 
   return (
     <section>
-      <h1 className="mb-4 text-2xl font-bold text-lavanda">
-        Músicas cadastradas
-      </h1>
+      <Manchete numero="01" secao="Biblioteca · Catálogo" titulo="Músicas" />
       {erro && <Aviso tipo="erro">{erro}</Aviso>}
       {podeEditar && (
         <MusicaForm

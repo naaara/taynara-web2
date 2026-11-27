@@ -1,5 +1,7 @@
 package br.ueg.trindade.taynara_web2.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,6 +29,12 @@ public class Musica {
     @JoinColumn(name = "album_id")
     private Album album;
 
+    @JsonIgnore
+    private String audioArquivo;
+
+    @JsonIgnore
+    private String partituraArquivo;
+
     public Musica() {
     }
 
@@ -44,4 +52,13 @@ public class Musica {
 
     public Album getAlbum() { return album; }
     public void setAlbum(Album album) { this.album = album; }
+
+    public String getAudioArquivo() { return audioArquivo; }
+    public void setAudioArquivo(String audioArquivo) { this.audioArquivo = audioArquivo; }
+
+    public String getPartituraArquivo() { return partituraArquivo; }
+    public void setPartituraArquivo(String partituraArquivo) { this.partituraArquivo = partituraArquivo; }
+
+    public boolean isTemAudio() { return audioArquivo != null; }
+    public boolean isTemPartitura() { return partituraArquivo != null; }
 }

@@ -6,6 +6,8 @@ export interface Musica {
   artista: string;
   genero: string | null;
   album: Album | null;
+  temAudio: boolean;
+  temPartitura: boolean;
 }
 
 export interface MusicaDados {
@@ -13,4 +15,6 @@ export interface MusicaDados {
   artista: string;
   genero: string;
   albumId: number | null;
+  audio: File | null;
+  partitura: File | null;
 }

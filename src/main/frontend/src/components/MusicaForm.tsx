@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { Album } from "../types/Album";
 import type { Musica, MusicaDados } from "../types/Musica";
 import Botao from "./Botao";
-import { campo } from "./estilos";
+import { painel, campo } from "./estilos";
 
 interface MusicaFormProps {
   musicaEditando: Musica | null;
@@ -23,18 +23,20 @@ function MusicaForm({
   const [albumId, setAlbumId] = useState<number | null>(
     musicaEditando?.album?.id ?? null,
   );
+  const [audio, setAudio] = useState<File | null>(null);
+  const [partitura, setPartitura] = useState<File | null>(null);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    await onSalvar({ titulo, artista, genero, albumId });
+    await onSalvar({ titulo, artista, genero, albumId, audio, partitura });
   }
 
   return (
     <form
-      className="mb-6 grid gap-3 rounded-lg border border-lilas/15 bg-indigo-fundo p-4 shadow md:grid-cols-4"
+      className={`${painel} mb-8 grid gap-3 p-5 sm:p-6 md:grid-cols-4`}
       onSubmit={handleSubmit}
     >
-      <h3 className="text-lg font-semibold text-lavanda md:col-span-4">
+      <h3 className="rotulo mb-1 text-menta md:col-span-4">
         {musicaEditando ? "Editar música" : "Nova música"}
       </h3>
       <input
@@ -71,6 +73,30 @@ function MusicaForm({
           </option>
         ))}
       </select>
+      <label className="grid gap-1 text-sm text-lilas/80 md:col-span-2">
+        <span>
+          Áudio (MP3, WAV, OGG ou M4A)
+          {musicaEditando?.temAudio && " · já enviado, escolha outro para trocar"}
+        </span>
+        <input
+          className={campo}
+          type="file"
+          accept=".mp3,.wav,.ogg,.m4a,audio/*"
+          onChange={(e) => setAudio(e.target.files?.[0] ?? null)}
+        />
+      </label>
+      <label className="grid gap-1 text-sm text-lilas/80 md:col-span-2">
+        <span>
+          Partitura (PDF)
+          {musicaEditando?.temPartitura && " · já enviada, escolha outra para trocar"}
+        </span>
+        <input
+          className={campo}
+          type="file"
+          accept=".pdf,application/pdf"
+          onChange={(e) => setPartitura(e.target.files?.[0] ?? null)}
+        />
+      </label>
       <div className="flex gap-2 md:col-span-4">
         <Botao type="submit">
           {musicaEditando ? "Salvar alterações" : "Cadastrar"}
