@@ -25,7 +25,10 @@ function MusicaItem({
             </span>
           )}
         </div>
-        <p className="text-sm text-lilas/70">{musica.artista}</p>
+        <p className="text-sm text-lilas/70">
+          {musica.artista}
+          {musica.album && ` · Álbum: ${musica.album.titulo}`}
+        </p>
       </div>
       {podeEditar && (
         <div className="flex gap-2">

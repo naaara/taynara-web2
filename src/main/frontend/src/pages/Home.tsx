@@ -5,10 +5,10 @@ function Home() {
   return (
     <div className="rounded-lg border border-lilas/15 bg-indigo-fundo p-8 text-center shadow">
       <h1 className="mb-2 text-3xl font-bold text-lavanda">
-        Bem-vindo ao Sonora, {obterNome()}!
+        Bem-vindo à plataforma musical, {obterNome()}!
       </h1>
       <p className="mb-6 text-lilas">
-        Compartilhe, organize e ouça seu conteúdo musical.
+        Compartilhe e organize seu conteúdo musical.
       </p>
       <div className="flex flex-wrap justify-center gap-3">
         <Link
@@ -22,6 +22,12 @@ function Home() {
           className="rounded-md bg-violeta px-4 py-2 text-white hover:bg-violeta-escuro"
         >
           Playlists
+        </Link>
+        <Link
+          to="/albuns"
+          className="rounded-md bg-violeta px-4 py-2 text-white hover:bg-violeta-escuro"
+        >
+          Álbuns
         </Link>
         {temPapel("ADMIN") && (
           <>

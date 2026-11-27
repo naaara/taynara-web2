@@ -11,6 +11,7 @@ import PermissaoDetailPage from "./pages/PermissaoDetailPage";
 import UsuarioPermissoesPage from "./pages/UsuarioPermissoesPage";
 import MusicasPage from "./pages/MusicasPage";
 import PlaylistsPage from "./pages/PlaylistsPage";
+import AlbunsPage from "./pages/AlbunsPage";
 import { obterToken, temPapel } from "./services/auth";
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -43,6 +44,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/musicas" element={<MusicasPage />} />
         <Route path="/playlists" element={<PlaylistsPage />} />
+        <Route path="/albuns" element={<AlbunsPage />} />
 
         <Route
           path="/usuarios"

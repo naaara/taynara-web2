@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import { mensagemErro } from "../services/erro";
+import type { Album } from "../types/Album";
 import type { Musica, MusicaDados } from "../types/Musica";
 import MusicaList from "../components/MusicaList";
 import MusicaForm from "../components/MusicaForm";
@@ -10,14 +11,19 @@ import { temPapel } from "../services/auth";
 function MusicasPage() {
   const podeEditar = temPapel("ADMIN") || temPapel("CRIADOR");
   const [musicas, setMusicas] = useState<Musica[]>([]);
+  const [albuns, setAlbuns] = useState<Album[]>([]);
   const [editando, setEditando] = useState<Musica | null>(null);
   const [versaoForm, setVersaoForm] = useState(0);
   const [erro, setErro] = useState("");
 
   async function carregarMusicas() {
     try {
-      const resposta = await api.get<Musica[]>("/musicas");
-      setMusicas(resposta.data);
+      const [resMusicas, resAlbuns] = await Promise.all([
+        api.get<Musica[]>("/musicas"),
+        api.get<Album[]>("/albuns"),
+      ]);
+      setMusicas(resMusicas.data);
+      setAlbuns(resAlbuns.data);
     } catch (e) {
       setErro(mensagemErro(e));
     }
@@ -29,11 +35,17 @@ function MusicasPage() {
 
   async function salvar(dados: MusicaDados) {
     setErro("");
+    const corpo = {
+      titulo: dados.titulo,
+      artista: dados.artista,
+      genero: dados.genero,
+      album: dados.albumId ? { id: dados.albumId } : null,
+    };
     try {
       if (editando) {
-        await api.put(`/musicas/${editando.id}`, dados);
+        await api.put(`/musicas/${editando.id}`, corpo);
       } else {
-        await api.post("/musicas", dados);
+        await api.post("/musicas", corpo);
       }
       setEditando(null);
       setVersaoForm((v) => v + 1);
@@ -65,6 +77,7 @@ function MusicasPage() {
         <MusicaForm
           key={editando?.id ?? `novo-${versaoForm}`}
           musicaEditando={editando}
+          albuns={albuns}
           onSalvar={salvar}
           onCancelar={() => setEditando(null)}
         />

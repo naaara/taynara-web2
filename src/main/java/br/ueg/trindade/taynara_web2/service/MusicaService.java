@@ -5,16 +5,25 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import br.ueg.trindade.taynara_web2.model.Musica;
+import br.ueg.trindade.taynara_web2.repository.AlbumRepository;
 import br.ueg.trindade.taynara_web2.repository.MusicaRepository;
+import br.ueg.trindade.taynara_web2.repository.PlaylistRepository;
 
 @Service
 public class MusicaService {
 
     @Autowired
     private MusicaRepository musicaRepository;
+
+    @Autowired
+    private PlaylistRepository playlistRepository;
+
+    @Autowired
+    private AlbumRepository albumRepository;
 
     public List<Musica> listarTodas() {
         return musicaRepository.findAll();
@@ -39,8 +48,15 @@ public class MusicaService {
         return musicaRepository.save(musica);
     }
 
+    @Transactional
     public void excluir(Long id) {
-        musicaRepository.delete(buscarPorId(id));
+        Musica musica = buscarPorId(id);
+
+        playlistRepository.findByMusicasId(id).forEach(p -> {
+            p.getMusicas().remove(musica);
+            playlistRepository.save(p);
+        });
+        musicaRepository.delete(musica);
     }
 
     private void copiar(Musica destino, Musica origem) {
@@ -48,6 +64,12 @@ public class MusicaService {
         destino.setArtista(origem.getArtista().trim());
         destino.setGenero(origem.getGenero() == null || origem.getGenero().isBlank()
                 ? null : origem.getGenero().trim());
+        if (origem.getAlbum() == null || origem.getAlbum().getId() == null) {
+            destino.setAlbum(null);
+        } else {
+            destino.setAlbum(albumRepository.findById(origem.getAlbum().getId())
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Álbum não encontrado")));
+        }
     }
 
     private void validar(Musica dados, Long idAtual) {

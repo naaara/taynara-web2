@@ -44,6 +44,9 @@ function Layout() {
           <NavLink to="/playlists" className={link}>
             Playlists
           </NavLink>
+          <NavLink to="/albuns" className={link}>
+            Álbuns
+          </NavLink>
           <span className="ml-auto text-sm text-lilas/70">{obterNome()}</span>
           <Botao variante="neutro" onClick={deslogar}>
             Sair

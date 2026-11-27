@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Musica {
@@ -21,6 +23,10 @@ public class Musica {
 
     private String genero;
 
+    @ManyToOne
+    @JoinColumn(name = "album_id")
+    private Album album;
+
     public Musica() {
     }
 
@@ -35,4 +41,7 @@ public class Musica {
 
     public String getGenero() { return genero; }
     public void setGenero(String genero) { this.genero = genero; }
+
+    public Album getAlbum() { return album; }
+    public void setAlbum(Album album) { this.album = album; }
 }
