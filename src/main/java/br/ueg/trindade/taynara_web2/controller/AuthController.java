@@ -1,6 +1,5 @@
 package br.ueg.trindade.taynara_web2.controller;
 
-import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +10,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.ueg.trindade.taynara_web2.dto.LoginRequest;
+import br.ueg.trindade.taynara_web2.dto.LoginResposta;
+import br.ueg.trindade.taynara_web2.dto.RegistroRequest;
 import br.ueg.trindade.taynara_web2.service.AuthService;
 
 @RestController
@@ -34,10 +36,4 @@ public class AuthController {
     public LoginResposta registrar(@RequestBody RegistroRequest request) {
         return authService.registrar(request.nome(), request.username(), request.email(), request.senha());
     }
-
-    public record RegistroRequest(String nome, String username, String email, String senha) {}
-
-    public record LoginRequest(String username, String senha) {}
-
-    public record LoginResposta(String token, String nome, List<String> permissoes) {}
 }

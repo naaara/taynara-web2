@@ -27,7 +27,6 @@ public class Album {
 
     private Integer anoLancamento;
 
-    // Um álbum tem várias músicas (lado inverso; a chave fica em Musica)
     @OneToMany(mappedBy = "album")
     @JsonIgnore
     private List<Musica> musicas = new ArrayList<>();

@@ -62,7 +62,6 @@ public class PlaylistService {
         playlistRepository.delete(playlist);
     }
 
-    // Regra de negócio: só o dono (ou um ADMIN) altera ou exclui a playlist
     private void verificarDono(Playlist playlist, String username, boolean admin) {
         if (!admin && !playlist.getDono().getUsername().equals(username)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Só o dono da playlist pode alterá-la");

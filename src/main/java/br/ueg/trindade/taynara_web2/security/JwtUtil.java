@@ -8,7 +8,6 @@ import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import br.ueg.trindade.taynara_web2.model.Permissao;
 import br.ueg.trindade.taynara_web2.model.Usuario;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
@@ -27,7 +26,7 @@ public class JwtUtil {
 
     public String gerarToken(Usuario usuario) {
         List<String> permissoes = usuario.getPermissoes().stream()
-                .map(Permissao::getNome).toList();
+                .map(p -> p.getNome()).toList();
 
         return Jwts.builder()
                 .subject(usuario.getUsername())

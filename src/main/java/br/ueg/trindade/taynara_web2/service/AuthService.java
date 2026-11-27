@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import br.ueg.trindade.taynara_web2.controller.AuthController.LoginResposta;
+import br.ueg.trindade.taynara_web2.dto.LoginResposta;
 import br.ueg.trindade.taynara_web2.model.Permissao;
 import br.ueg.trindade.taynara_web2.model.Usuario;
 import br.ueg.trindade.taynara_web2.repository.PermissaoRepository;
@@ -43,7 +43,7 @@ public class AuthService {
         }
 
         List<String> permissoes = usuario.getPermissoes().stream()
-                .map(Permissao::getNome).toList();
+                .map(p -> p.getNome()).toList();
 
         return new LoginResposta(jwtUtil.gerarToken(usuario), usuario.getNome(), permissoes);
     }
