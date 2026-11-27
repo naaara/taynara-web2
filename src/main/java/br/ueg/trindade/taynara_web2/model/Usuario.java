@@ -3,7 +3,6 @@ package br.ueg.trindade.taynara_web2.model;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.Column;
@@ -40,7 +39,6 @@ public class Usuario {
             name = "usuario_permissao",
             joinColumns = @JoinColumn(name = "usuario_id"),
             inverseJoinColumns = @JoinColumn(name = "permissao_id"))
-    @JsonManagedReference
     private Set<Permissao> permissoes = new HashSet<>();
 
     public Usuario() {
