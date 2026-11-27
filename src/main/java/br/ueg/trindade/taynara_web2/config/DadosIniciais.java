@@ -28,13 +28,11 @@ public class DadosIniciais implements CommandLineRunner {
     @Override
     public void run(String... args) {
         Permissao admin = obterOuCriar("ADMIN", "Gerencia usuários, permissões e todo o conteúdo");
-        Permissao criador = obterOuCriar("CRIADOR", "Posta músicas próprias e organiza playlists");
-        Permissao ouvinte = obterOuCriar("OUVINTE", "Ouve, favorita e compartilha músicas");
+        obterOuCriar("CRIADOR", "Posta músicas próprias e organiza playlists");
+        obterOuCriar("OUVINTE", "Ouve, favorita e compartilha músicas");
 
         if (usuarioRepository.count() > 0) return;
         criarUsuario("Admin", "admin", "admin123", "admin@ueg.br", admin);
-        criarUsuario("João", "joao", "joao123", "joao@ueg.br", criador);
-        criarUsuario("Maria", "maria", "maria123", "maria@ueg.br", ouvinte);
     }
 
     private Permissao obterOuCriar(String nome, String descricao) {
